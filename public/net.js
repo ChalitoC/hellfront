@@ -30,11 +30,11 @@
 
   /* ---------------- servidor ---------------- */
   function defaultServer() {
-    const saved = LS('hf_srv'); if (saved) return saved;
-    if (window.HF_SERVER) return window.HF_SERVER;
-    /* servido por el propio servidor del juego (PC o Render): misma dirección */
+    /* abierto desde el propio servidor del juego (PC o Render): ese mismo servidor */
     if (/^https?:$/.test(location.protocol) && (location.port || !/^(localhost|127\.0\.0\.1)$/.test(location.hostname))) return location.origin;
-    return '';
+    /* app (APK): la dirección que escribió el jugador o la de config.js */
+    const saved = LS('hf_srv'); if (saved) return saved;
+    return window.HF_SERVER || '';
   }
   NET.server = defaultServer();
   const wsUrl = s => { s = String(s || '').trim().replace(/\/+$/, ''); if (!/^(https?|wss?):\/\//.test(s)) s = 'http://' + s; return s.replace(/^http/, 'ws'); };
