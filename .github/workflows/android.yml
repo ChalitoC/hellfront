@@ -1,0 +1,54 @@
+# Construye la app de Android (APK) en los servidores de GitHub cada vez que subes o cambias archivos.
+# Cuando termina (5-10 minutos), el APK queda publicado con un enlace fijo para descargarlo desde el móvil:
+#   https://github.com/TU_USUARIO/TU_REPOSITORIO/releases/latest/download/HELLFRONT.apk
+name: APK de Android
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - name: Clave de firma (se crea solo la primera vez y se guarda en el repositorio)
+        run: |
+          if [ ! -f android-extra/hellfront.keystore ]; then
+            keytool -genkeypair -keystore android-extra/hellfront.keystore -alias hellfront -keyalg RSA -keysize 2048 -validity 10000 -storepass hellfront123 -keypass hellfront123 -dname "CN=HELLFRONT, O=Familia, C=MX"
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add android-extra/hellfront.keystore
+            git commit -m "Clave de firma del APK"
+            git push
+          fi
+      - name: Preparar
+        run: |
+          npm ci
+          npx cap add android
+          node scripts/android-setup.js
+          npx cap sync android
+      - name: Compilar APK
+        run: |
+          chmod +x android/gradlew
+          cd android && ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../HELLFRONT.apk
+      - name: Publicar el APK con enlace de descarga
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete apk --yes --cleanup-tag || true
+          gh release create apk HELLFRONT.apk --title "HELLFRONT para Android" --notes "Descarga HELLFRONT.apk en el móvil y ábrelo para instalarlo." --latest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HELLFRONT-apk
+          path: HELLFRONT.apk
