@@ -1,0 +1,9 @@
+# Configuración para Render (hosting gratuito): crea el servidor del juego con un clic.
+services:
+  - type: web
+    name: hellfront
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /salud

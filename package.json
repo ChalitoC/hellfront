@@ -1,0 +1,26 @@
+{
+  "name": "hellfront-en-linea",
+  "version": "1.0.0",
+  "description": "HELLFRONT: servidor de salas para jugar con amigos (hasta 3) y app de Android",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "apk:sync": "npx cap sync android",
+    "apk:debug": "npx cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

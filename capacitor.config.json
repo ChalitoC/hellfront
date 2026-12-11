@@ -1,0 +1,7 @@
+{
+  "appId": "com.hellfront.juego",
+  "appName": "HELLFRONT",
+  "webDir": "public",
+  "server": { "androidScheme": "http", "cleartext": true },
+  "android": { "allowMixedContent": true }
+}
