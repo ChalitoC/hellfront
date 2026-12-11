@@ -3,4 +3,4 @@
    - Para la app de Android (APK) escribe aquí la dirección de tu servidor, por ejemplo:
        window.HF_SERVER = 'https://hellfront-xxxx.onrender.com';
    También se puede escribir dentro del juego, en «En línea» → «Servidor». */
-window.HF_SERVER = '';
+window.HF_SERVER = "https://hellfront.onrender.com";
