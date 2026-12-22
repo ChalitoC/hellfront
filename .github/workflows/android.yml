@@ -1,6 +1,7 @@
 # Construye la app de Android (APK) en los servidores de GitHub cada vez que subes o cambias archivos.
 # Cuando termina (5-10 minutos), el APK queda publicado con un enlace fijo para descargarlo desde el móvil:
-#   https://github.com/TU_USUARIO/TU_REPOSITORIO/releases/latest/download/HELLFRONT.apk
+#   https://github.com/TU_USUARIO/TU_REPOSITORIO/releases/latest/download/HELLFRONT1918.apk  (el nuevo)
+#   https://github.com/TU_USUARIO/TU_REPOSITORIO/releases/latest/download/HELLFRONT.apk      (el de demonios)
 name: APK de Android
 on:
   push:
@@ -38,18 +39,26 @@ jobs:
           npx cap add android
           node scripts/android-setup.js
           npx cap sync android
+          rm -rf android/app/src/main/assets/public/1918   # va en su propia app
       - name: Compilar APK
         run: |
           chmod +x android/gradlew
           cd android && ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../HELLFRONT.apk
+      - name: Compilar el APK de HELLFRONT 1918 (segunda app, se instala aparte)
+        run: |
+          node scripts/android-1918.js
+          cd android && ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../HELLFRONT1918.apk
       - name: Publicar el APK con enlace de descarga
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete apk --yes --cleanup-tag || true
-          gh release create apk HELLFRONT.apk --title "HELLFRONT para Android" --notes "Descarga HELLFRONT.apk en el móvil y ábrelo para instalarlo." --latest
+          gh release create apk HELLFRONT1918.apk HELLFRONT.apk --title "HELLFRONT para Android" --notes "HELLFRONT1918.apk es el juego nuevo; HELLFRONT.apk, el de demonios. Descarga el que quieras en el móvil y ábrelo para instalarlo." --latest
       - uses: actions/upload-artifact@v4
         with:
           name: HELLFRONT-apk
-          path: HELLFRONT.apk
+          path: |
+            HELLFRONT.apk
+            HELLFRONT1918.apk

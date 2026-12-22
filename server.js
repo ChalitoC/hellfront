@@ -6,6 +6,8 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
+const crypto = require('crypto');
 const { WebSocketServer } = require('ws');
 
 const PORT = process.env.PORT || 3000;
@@ -13,16 +15,33 @@ const MAX_PLAYERS = 3;
 const ROOT = path.join(__dirname, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.css': 'text/css', '.ico': 'image/x-icon' };
 
+/* Los archivos de texto se envían comprimidos (el juego pesa bastante menos al descargarlo) y con huella (ETag):
+   si no ha cambiado desde la última visita, el navegador no lo vuelve a bajar. Se comprimen una vez y se guardan en memoria. */
+const ZIP = /\.(html|js|css|json|webmanifest|svg)$/, cache = new Map();
+function load(file, cb) {
+  fs.stat(file, (err, st) => {
+    if (err || !st.isFile()) return cb(err || new Error('no'));
+    const c = cache.get(file); if (c && c.m === st.mtimeMs) return cb(null, c);
+    fs.readFile(file, (e, data) => {
+      if (e) return cb(e); const o = { m: st.mtimeMs, data, gz: null, tag: '"' + crypto.createHash('sha1').update(data).digest('base64url').slice(0, 20) + '"' };
+      const done = () => { cache.set(file, o); cb(null, o); };
+      if (!ZIP.test(file)) return done(); zlib.gzip(data, { level: 6 }, (x, z) => { if (!x) { o.gz = z; if (z.length < data.length && data.length > 1e6) o.data = null; } done(); });
+    });
+  });
+}
 const server = http.createServer((req, res) => {
-  let url = decodeURIComponent((req.url || '/').split('?')[0]);
+  let url; try { url = decodeURIComponent((req.url || '/').split('?')[0]); } catch (e) { res.writeHead(400); res.end(); return; }
   if (url === '/salud') { res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('ok · salas: ' + rooms.size); return; }
-  if (url === '/') url = '/index.html';
+  if (url === '/1918') { res.writeHead(302, { Location: '/1918/' + ((req.url || '').split('?')[1] ? '?' + req.url.split('?')[1] : '') }); res.end(); return; }
+  if (url.endsWith('/')) url += 'index.html';
   const file = path.normalize(path.join(ROOT, url));
-  if (!file.startsWith(ROOT)) { res.writeHead(403); res.end(); return; }
-  fs.readFile(file, (err, data) => {
+  if (file !== ROOT && !file.startsWith(ROOT + path.sep)) { res.writeHead(403); res.end(); return; }
+  load(file, (err, o) => {
     if (err) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('No encontrado'); return; }
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': url.endsWith('three.min.js') || url.endsWith('.png') ? 'public, max-age=86400' : 'no-cache' });
-    res.end(data);
+    const h = { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', ETag: o.tag, Vary: 'Accept-Encoding', 'Cache-Control': url.endsWith('three.min.js') || url.endsWith('.png') ? 'public, max-age=86400' : 'no-cache' };
+    if ((req.headers['if-none-match'] || '').includes(o.tag.slice(1, -1))) { res.writeHead(304, h); res.end(); return; }
+    let body = o.data; if (o.gz && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) { body = o.gz; h['Content-Encoding'] = 'gzip'; } else if (!body) body = zlib.gunzipSync(o.gz);
+    h['Content-Length'] = body.length; res.writeHead(200, h); res.end(req.method === 'HEAD' ? undefined : body);
   });
 });
 
@@ -34,8 +53,9 @@ function send(ws, obj) { if (ws && ws.readyState === 1) ws.send(typeof obj === '
 const cleanName = n => String(n || 'Soldado').replace(/[<>&"]/g, '').trim().slice(0, 16) || 'Soldado';
 
 const wss = new WebSocketServer({ server, maxPayload: 1 << 20 });
+wss.on('error', () => {});
 wss.on('connection', ws => {
-  ws.alive = true; ws.on('pong', () => { ws.alive = true; });
+  ws.alive = true; ws.on('error', () => {}); ws.on('pong', () => { ws.alive = true; });
   ws.on('message', raw => {
     let m; const txt = raw.toString();
     /* mensajes de juego: se reenvían tal cual sin analizarlos de más */
@@ -53,13 +73,14 @@ wss.on('connection', ws => {
     }
     try { m = JSON.parse(txt); } catch (e) { return; }
     if (m.t === 'create') {
-      const code = newCode(); rooms.set(code, { host: ws, peers: new Map(), next: 1 });
+      const code = newCode(); rooms.set(code, { host: ws, peers: new Map(), next: 1, game: String(m.g || '').slice(0, 12) });
       ws.room = code; ws.isHost = true; ws.pid = 0; ws.name = cleanName(m.name);
       send(ws, { t: 'created', code, id: 0 });
       console.log('Sala creada', code, 'por', ws.name);
     } else if (m.t === 'join') {
       const code = String(m.code || '').toUpperCase().trim(), room = rooms.get(code);
       if (!room) { send(ws, { t: 'error', msg: 'No existe una sala con el código ' + code }); return; }
+      if (room.game !== String(m.g || '').slice(0, 12)) { send(ws, { t: 'error', msg: 'Esa sala es de ' + (room.game === '1918' ? 'HELLFRONT 1918' : 'el otro HELLFRONT') + ': abre ese juego para entrar' }); return; }
       if (room.peers.size + 1 >= MAX_PLAYERS) { send(ws, { t: 'error', msg: 'La sala está llena (máximo ' + MAX_PLAYERS + ' jugadores)' }); return; }
       const id = room.next++; ws.room = code; ws.isHost = false; ws.pid = id; ws.name = cleanName(m.name);
       room.peers.set(id, ws);
