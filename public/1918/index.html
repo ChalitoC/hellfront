@@ -12832,7 +12832,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   if (OPT.cap && now - frame.last < 1000 / OPT.cap - 3) return; /* v33: límite de FPS (menos calor y batería en el celular) */
   qualityTick(now - frame.last); /* v39 */
-  const dt = clamp((now - frame.last) / 1000, 0, 0.05); frame.last = now;
+  const dt = clamp((now - frame.last) / 1000, 0, 0.05); frame.last = now; frame.drawn = performance.now();
   if (!frame.boot && (ARM.ready || ARM.fail || now > 15000)) { frame.boot = true; const b = document.getElementById('boot'); if (b) { b.className = 'off'; setTimeout(() => b.remove(), 800); } } /* v32: portada de carga */
   if (G.paused && !NETX.live) { renderView(); return; }
   if (CUST.on !== frame.cu) { frame.cu = CUST.on; $('#ui').style.visibility = CUST.on ? 'hidden' : ''; } /* v50: el HUD de combate se veía detrás de Customize */
@@ -13699,7 +13699,10 @@ window.__G = G; window.__P = P;
   leaveToMenu = function (mode) { if (NET.role && (mode === 'dead' || mode === 'start')) { netReset(); removePuppetHorses(); _resetGame(SEL.mode, SEL.size); G.state = 'menu'; CUST.on = false; clearInterval(DM.timer); openMain(); return; } return _leaveToMenu(mode); };
 
   /* si el jugador cambia de pestaña o minimiza en el PC, el navegador para el dibujo: un reloj aparte mantiene viva la batalla para los demás */
-  try { const w = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),50)'], { type: 'text/javascript' }))); let last = 0; w.onmessage = () => { if (!document.hidden || !NET.live) { last = 0; return; } const now = performance.now(), dt = last ? Math.min(.05, (now - last) / 1000) : .05; last = now; NAVB.n = 4; try { worldTick(dt, now); } catch (e) { console.warn(e); } frame.last = now; }; } catch (e) {}
+  try { const w = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),50)'], { type: 'text/javascript' }))); let last = 0;
+    w.onmessage = () => { const now = performance.now(); if (!NET.live || (!document.hidden && now - (frame.drawn || 0) < 180)) { last = 0; return; }
+      let el = last ? Math.min(.25, (now - last) / 1000) : .05; last = now; for (let k = 0; el > .001 && k < 6; k++) { const dt = Math.min(.05, el); el -= dt; NAVB.n = 4; try { worldTick(dt, now); } catch (e) { console.warn(e); } } frame.last = now; };
+  } catch (e) {}
 
   /* =========================== MENÚS: EN LÍNEA =========================== */
   const css = document.createElement('style');
