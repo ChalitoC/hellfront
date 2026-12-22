@@ -486,6 +486,8 @@ body.touch .optbox{max-height:none;overflow:visible}
 </style>
 <canvas id="gl"></canvas><div id="mfade"></div>
 <div id="boot"><b>HELLFRONT 1918</b><span>Preparando el frente</span><i></i></div>
+<script>/* v33: si algo impide arrancar, se dice en vez de cargar para siempre */
+addEventListener('error', function (e) { var b = document.getElementById('boot'); if (!b || b.className === 'off' || !e.message) return; var g = null; try { g = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'); } catch (x) {} b.querySelector('i').style.display = 'none'; b.querySelector('span').textContent = g ? 'No se pudo cargar el juego. Recarga la página; si sigue igual, prueba con Chrome actualizado.' : 'Este navegador no tiene activados los gráficos 3D (WebGL). Prueba con Chrome, Edge o Safari, o activa la aceleración por hardware.'; });</script>
 <div id="ui">
   <div id="post"></div><div id="vignette"></div><div id="gasmask" hidden></div><div id="scope" hidden></div><div id="dmgdir"></div>
   <div id="wm"></div>
