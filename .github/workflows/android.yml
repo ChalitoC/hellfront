@@ -55,7 +55,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete apk --yes --cleanup-tag || true
-          gh release create apk HELLFRONT1918.apk HELLFRONT.apk --title "HELLFRONT para Android" --notes "HELLFRONT1918.apk es el juego nuevo; HELLFRONT.apk, el de demonios. Descarga el que quieras en el móvil y ábrelo para instalarlo." --latest
+          gh release create apk HELLFRONT1918.apk HELLFRONT.apk --title "HELLFRONT para Android" --notes "HELLFRONT1918.apk es HELLFRONT 1918 Online; HELLFRONT.apk, el de demonios. Descarga el que quieras en el móvil y ábrelo para instalarlo." --latest
       - uses: actions/upload-artifact@v4
         with:
           name: HELLFRONT-apk

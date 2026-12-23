@@ -7,10 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="HELLFRONT 1918">
+<meta name="apple-mobile-web-app-title" content="HELLFRONT 1918 Online">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>HELLFRONT 1918 v33</title>
+<title>HELLFRONT 1918 Online</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -483,9 +483,10 @@ body:has(#pause.show) #ui{visibility:hidden}
 body.touch #axkeys,body.touch.axl #axwp1,body.touch #axcp,body.touch #axlc span{display:none!important}body.touch #axlow{bottom:calc(var(--sb) + var(--barh) + 14px)!important;width:min(300px,36vw)!important}
 body.touch .optbox{max-height:none;overflow:visible}
 @media (max-height:480px){body.touch .dp #sq{display:none}body.touch .dp .tb{padding:0 9px}body.touch .dp .cinfo{display:none}}
+.onl{font-style:normal;color:#e2a45c;font-size:.62em;letter-spacing:.06em;vertical-align:.12em}
 </style>
 <canvas id="gl"></canvas><div id="mfade"></div>
-<div id="boot"><b>HELLFRONT 1918</b><span>Preparando el frente</span><i></i></div>
+<div id="boot"><b>HELLFRONT 1918 <em class="onl">Online</em></b><span>Preparando el frente</span><i></i></div>
 <script>/* v33: si algo impide arrancar, se dice en vez de cargar para siempre */
 addEventListener('error', function (e) { var b = document.getElementById('boot'); if (!b || b.className === 'off' || !e.message) return; var g = null; try { g = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'); } catch (x) {} b.querySelector('i').style.display = 'none'; b.querySelector('span').textContent = g ? 'No se pudo cargar el juego. Recarga la página; si sigue igual, prueba con Chrome actualizado.' : 'Este navegador no tiene activados los gráficos 3D (WebGL). Prueba con Chrome, Edge o Safari, o activa la aceleración por hardware.'; });</script>
 <div id="ui">
@@ -11491,7 +11492,7 @@ function openMenu(mode) {
   el.innerHTML = `<div class="dp"><div class="dpmap" id="dpmap"><canvas id="dmap" width="${Math.round(1500 * Math.max(1, innerWidth / innerHeight))}" height="1500"></canvas></div>
   <div class="top"><div class="l">${G.pf === 'condenados' ? EMBL.hell : EMBL.us}<div><span class="fn">FUERZAS ALIADAS</span><br><span class="fn2">${FN('us').n}</span></div></div>
    <div class="mid"><div class="score"><b>${G.scoreU}</b><em>${fmtT(G.timeLeft)}</em><b class="r" style="text-align:right">${G.scoreH}</b></div><div class="secs">${secs}</div></div>
-   <div class="r"><b>${mode === 'dead' ? 'HAS CAÍDO' : 'HELLFRONT 1918'}</b>${MODEL[SEL.mode][0].toUpperCase()} · ${SEL.size} VS ${SEL.size}${tdm ? '' : '<br>' + mine + ' sectores propios'}</div></div>
+   <div class="r"><b>${mode === 'dead' ? 'HAS CAÍDO' : 'HELLFRONT 1918 ONLINE'}</b>${MODEL[SEL.mode][0].toUpperCase()} · ${SEL.size} VS ${SEL.size}${tdm ? '' : '<br>' + mine + ' sectores propios'}</div></div>
   <div class="info" id="dpinfo"></div>${mapLegend()}<div class="zoomb"><button id="zi" title="Acercar">+</button><button id="zo" title="Alejar">−</button><button id="zc" title="Centrar">◎</button></div>
   <div class="bar"><div class="bl"><button class="tb" id="bk">‹ ${mode === 'dead' ? 'Salir' : 'Atrás'}</button><button class="tb" id="sq">Escuadras</button><button class="tb" id="cz">Equipo</button></div>
    <div class="cen"><div class="crow">${classes}</div><div class="cinfo"><b>${c.n}</b><span>PV ${c.hp} · Velocidad ×${c.spd}</span><em>${c.d}</em></div><div class="slots">${slots}</div></div>
@@ -11578,7 +11579,7 @@ function openCustomize(mode, focus) {
 /* ====== MENÚS con la organización visual de Battlefield 1: barra superior con pestañas, baldosas, fondo brumoso ====== */
 function bfNav(active) {
   const t = [['home', 'Inicio', openMain], ['mp', 'Multijugador', openMP], ['camp', 'Campaña', null], ['sold', 'Soldado', () => openCustomize('main', 'prim')], ['opt', 'Opciones', openOpts], ['exit', 'Salir', openExit]];
-  return `<div class="bfnav"><div class="tabs">${t.map(([k, n, f]) => `<button class="tab ${k === active ? 'on' : ''} ${f ? '' : 'lk'}" data-t="${k}" ${f ? '' : 'disabled'}>${n}</button>`).join('')}</div><div class="brand"><span class="rk">${G.pf === 'condenados' ? EMBL.hell : EMBL.us}</span><b>HELLFRONT 1918</b></div></div>`;
+  return `<div class="bfnav"><div class="tabs">${t.map(([k, n, f]) => `<button class="tab ${k === active ? 'on' : ''} ${f ? '' : 'lk'}" data-t="${k}" ${f ? '' : 'disabled'}>${n}</button>`).join('')}</div><div class="brand"><span class="rk">${G.pf === 'condenados' ? EMBL.hell : EMBL.us}</span><b>HELLFRONT 1918 <i class="onl">Online</i></b></div></div>`;
 }
 function bfShell(active, inner, foot) {
   G.state = 'menu'; G.paused = false; CUST.on = false; MD.on = true; $('#pause').className = ''; document.exitPointerLock && document.exitPointerLock(); try { $('#cross').style.display = 'none'; } catch (e) {}
@@ -12819,7 +12820,7 @@ function moonFollow(p) {
 function worldTick(dt, now) {
   if (NETX.cli) { NETX.world(dt, now); NETX.tick(dt, now); return; }
   for (let i = allies.length - 1; i >= 0; i--) if (allies[i].pup) NETX.pup(allies[i], dt, now); else if (updateAlly(allies[i], dt)) allies.splice(i, 1);
-  for (let i = foes.length - 1; i >= 0; i--) if (updateAlly(foes[i], dt)) { removeFromSquad(foes[i]); foes.splice(i, 1); }
+  for (let i = foes.length - 1; i >= 0; i--) if (foes[i].pup) NETX.pup(foes[i], dt, now); else if (updateAlly(foes[i], dt)) { removeFromSquad(foes[i]); foes.splice(i, 1); }
   for (let i = demons.length - 1; i >= 0; i--) if (updateDemon(demons[i], dt)) demons.splice(i, 1);
   for (const L of [allies, foes, demons, horses]) for (const u of L) { if (isFinite(u.x + u.z)) { u.okx = u.x; u.okz = u.z; } else { u.x = u.okx || 0; u.z = u.okz || 0; u.y = H(u.x, u.z); u.vx = u.vz = 0; u.path = null; if (u.alt !== undefined && !isFinite(u.alt)) u.alt = 0; } } /* v32: red de seguridad: una posición inválida congelaba la partida entera */
   for (let i = nades.length - 1; i >= 0; i--) if (!isFinite(nades[i].x + nades[i].y + nades[i].z + nades[i].vx + nades[i].vz)) { scene.remove(nades[i].m); nades.splice(i, 1); }
@@ -13111,10 +13112,12 @@ requestAnimationFrame(frame);
 window.__G = G; window.__P = P;
 
 /* =====================================================================================
-   HELLFRONT 1918 · EN LÍNEA (v33) — cooperativo, hasta 3 jugadores en el mismo bando contra la IA
+   HELLFRONT 1918 · ONLINE — hasta 3 jugadores, cada uno en el bando que elija (juntos o enfrentados), con bots en los dos bandos
    - Quien crea la sala es el ANFITRIÓN: su equipo simula la batalla (bots, carros, sectores, gas, eventos).
    - Los invitados mueven y disparan a su soldado en su propio aparato, sin retraso al apuntar, y mandan
      al anfitrión dónde están, qué puesto usan (carro, ametralladora, cañón) y los impactos que hacen.
+   - Dentro del juego «us» es siempre TU bando. Al invitado que juega en el bando contrario al del anfitrión se le
+     da la vuelta a todo lo que llega y sale (equipos, sectores, puntos): ver NET.flip, teamBit y teamAt.
    - El servidor solo reparte mensajes. El mapa es idéntico en todos porque se genera con semilla fija.
    ===================================================================================== */
 (() => {
@@ -13132,6 +13135,9 @@ window.__G = G; window.__P = P;
   const SNAP_DT = 1 / 12, SEND_DT = 1 / 20, MAX_FX = 70;
   const r2 = v => Math.round((v || 0) * 100) / 100, r3 = v => Math.round((v || 0) * 1000) / 1000;
   const HOST_PID = 1, pidOf = peerId => 10 + peerId;
+  /* bando en los mensajes: 0 = el del anfitrión, 1 = el contrario */
+  const teamAt = v => !!v !== !!(NETX.cli && NET.flip) ? 'hell' : 'us', teamBit = t => (t === 'us') !== !!(NETX.cli && NET.flip) ? 0 : 1;
+  const oppFac = k => k === 'fieles' ? 'condenados' : 'fieles', facOf = p => p.fac || SEL.fac;
   const isEl = u => !!u.elite && !u.E; /* élite de verdad (Paladín / Bruja), no un demonio de élite */
 
   /* ---------------- servidor ---------------- */
@@ -13192,7 +13198,7 @@ window.__G = G; window.__P = P;
   function flagsOf(u) {
     const A = u.anim || {}; let f = 0;
     if (u === P ? P.alive : u.alive) f |= 1; if (u.down) f |= 2; if (A.sit) f |= 4; if (A.sprint) f |= 8;
-    if (u.mounted || u.horse || u.hz) f |= 16; if (u !== P && isSpotted(u)) f |= 32; if (u.noRev) f |= 64; if (u.enraged) f |= 128; if (u === P ? (P.veh || (P.gun && !P.gun.mg) || POD.s && POD.s.ride) : u.veh) f |= 256; if (u === P ? P.fOn > 0 : u.flaming) f |= 512; return f;
+    if (u.mounted || u.horse || u.hz) f |= 16; if (u !== P && isSpotted(u)) f |= 32; if (u.noRev) f |= 64; if (u.enraged) f |= 128; if (u === P ? (P.veh || (P.gun && !P.gun.mg) || POD.s && POD.s.ride) : u.veh) f |= 256; if (u === P ? P.fOn > 0 : u.flaming) f |= 512; if (NET.seen && NET.seen.has(u)) f |= 1024; return f;
   }
   function recS(id, u, kind) {
     const R = u.rig, A = u.anim, rp = u === P && (P.veh || P.gun) ? P : R.root.position;
@@ -13227,7 +13233,7 @@ window.__G = G; window.__P = P;
   }
   /* info: [id, tipo, equipo(0 nosotros/1 ellos), clase o tipo, nombre, arma, escuadra, especial, élite, bajas, muertes, vidaMáx, humano] */
   function makePuppet(info, rec) {
-    const [id, kind, tm, cls, name, wp, sq, special, elite, k, d, maxhp, human, sc] = info, team = tm ? 'hell' : 'us', x = rec[2], z = rec[4];
+    const [id, kind, tm, cls, name, wp, sq0, special, elite, k, d, maxhp, human, sc] = info, sq = NETX.cli && NET.flip && SQUADS.length ? (sq0 + SQUADS.length / 2) % SQUADS.length : sq0, team = teamAt(tm), x = rec[2], z = rec[4];
     let u;
     if (kind === 1) {
       const rnd0 = Math.random; if (!elite) Math.random = () => 0.999;
@@ -13271,7 +13277,7 @@ window.__G = G; window.__P = P;
       if (down && !u.down) { u.down = true; u.anim.dead = 0.0001; }
       else if (!down && u.down) { u.down = false; u.anim.dead = 0; u.anim.rise = 1; }
     }
-    u.noRev = !!(f & 64); u.enraged = !!(f & 128); u.spot = (f & 32) ? 1 : 0; if (u.E) u.marked = u.spot;
+    u.noRev = !!(f & 64); u.enraged = !!(f & 128); if (!(u.net && u.team === 'hell')) u.spot = (f & (NETX.cli && NET.flip ? 1024 : 32)) ? 1 : 0; if (u.E) u.marked = u.spot;
     u.mountedNet = !!(f & 16); u.hidNet = !!(f & 256); u.flaming = !!(f & 512);
     if (isEl(u)) { u.alt = r[10]; u.swT = r[11]; u.thT = r[12]; u.castT = r[13]; u.hasSword = !!r[14]; u.guard = r[15]; u.aimYaw = r[16]; u.regen = r[17]; return; }
     const A = u.anim; if (!(A.dead > 0)) { A.sit = !!(f & 4); A.sprint = !!(f & 8); }
@@ -13322,22 +13328,26 @@ window.__G = G; window.__P = P;
 
   /* =========================== ANFITRIÓN =========================== */
   function nidOf(u) { if (u === P) return HOST_PID; if (u.nid === undefined) u.nid = ++NET.seq; return u.nid; }
+  const sqOf = team => SQUADS.find(q => q.team === team) || SQUADS[0];
   function hostPuppetFor(peer) {
-    const u = { team: 'us', cls: 'asalto', name: peer.name, sq: 0, x: homeOf('us').x, y: 0, z: homeOf('us').z, yaw: Math.PI, hp: 100, maxhp: 100, r: 0.45, h: 1.75, anim: mkAnim(), alive: false, down: false, downT: 0, deadT: 99, vx: 0, vz: 0, wp: 'carabina', special: null, lastHit: 9, k: 0, d: 0, mounted: false, horse: null };
+    peer.flip = facOf(peer) !== SEL.fac; const team = peer.flip ? 'hell' : 'us', side = unitsOf(team), hb = homeOf(team);
+    const u = { team, cls: 'asalto', name: peer.name, sq: sqOf(team).id, x: hb.x, y: 0, z: hb.z, yaw: Math.PI, hp: 100, maxhp: 100, r: 0.45, h: 1.75, anim: mkAnim(), alive: false, down: false, downT: 0, deadT: 99, vx: 0, vz: 0, wp: 'carabina', special: null, lastHit: 9, k: 0, d: 0, mounted: false, horse: null };
     buildSoldierRig(u); u.rig.root.visible = false; u.pup = true; u.human = true; u.net = peer.id; u.nid = pidOf(peer.id); u.gun = { net: 1 }; u.alive = false;
     /* cada jugador ocupa el lugar de un bot: la batalla sigue siendo 8 contra 8 (o 16 contra 16) */
-    { const bot = allies.filter(a => !a.pup && !a.elite && !a.special && !a.ctrl).sort((a, b) => (a.cls === 'medico') - (b.cls === 'medico') || b.sq - a.sq)[0]; if (bot) { peer.bot = { team: 'us', sq: bot.sq, cls: bot.cls, name: bot.name }; if (bot.veh) bot.veh.seats.forEach(s => { if (s.occ === bot) s.occ = null; }); if (bot.gun && bot.gun.crew === bot) { bot.gun.crew = bot.gun.crewReady = null; } if (bot.horse) bot.horse.rider = null; removeFromSquad(bot); rmFx(bot.rig.root); allies.splice(allies.indexOf(bot), 1); } }
-    allies.push(u); peer.pup = u; return u;
+    { const bot = side.filter(a => !a.pup && !a.elite && !a.special && !a.ctrl).sort((a, b) => (a.cls === 'medico') - (b.cls === 'medico') || b.sq - a.sq)[0]; if (bot) { peer.bot = { team, sq: bot.sq, cls: bot.cls, name: bot.name }; if (bot.veh) bot.veh.seats.forEach(s => { if (s.occ === bot) s.occ = null; }); if (bot.gun && bot.gun.crew === bot) { bot.gun.crew = bot.gun.crewReady = null; } if (bot.horse) bot.horse.rider = null; removeFromSquad(bot); rmFx(bot.rig.root); side.splice(side.indexOf(bot), 1); } }
+    side.push(u); peer.pup = u; return u;
   }
   function hostDropPuppet(peer) { if (peer.pup) { syncUse(peer, {}); removePuppet(peer.pup); peer.pup = null; if (NET.live && peer.bot) RQ.push(Object.assign({ t: G.time + 5 }, peer.bot)); peer.bot = null; } }
-  function lobbyList() { return [NET.name + ' (anfitrión)', ...[...NET.peers.values()].map(p => p.name)]; }
+  function lobbyList() { return [NET.name + ' (anfitrión) · ' + FACS[SEL.fac].n, ...[...NET.peers.values()].map(p => p.name + ' · ' + FACS[facOf(p)].n)]; }
+  const cfgFor = p => Object.assign({}, NET.cfg, { fac: facOf(p), flip: facOf(p) !== SEL.fac });
+  function joinLive(peer) { if (!NET.live || !NET.peers.has(peer.id)) return; hostDropPuppet(peer); hostPuppetFor(peer); NET.infoSent.clear(); NET.extFull = true; sendTo(peer.id, { t: 'start', cfg: cfgFor(peer), host: NET.name }); }
   function hostMsg(from, m) {
     if (from === 0) { /* mensajes del servidor */
       if (m.t === 'created') { NET.code = m.code; NET.id = 0; openLobby(); }
       else if (m.t === 'peer') {
         const peer = { id: m.id, name: m.name, pup: null }; NET.peers.set(m.id, peer);
         toast(m.name + ' se ha unido a la sala', 3000, 'good'); AU.init && AU.click();
-        if (NET.live) { hostPuppetFor(peer); NET.infoSent.clear(); sendTo(m.id, { t: 'start', cfg: NET.cfg, host: NET.name }); }
+        if (NET.live) setTimeout(() => { if (!peer.pup) joinLive(peer); }, 1500); /* normalmente su bando llega antes y entra enseguida */
         bcast({ t: 'lobby', names: lobbyList() }); refreshLobby();
       } else if (m.t === 'leave') {
         const peer = NET.peers.get(m.id); if (!peer) return; NET.peers.delete(m.id); hostDropPuppet(peer); delete NET.fo[m.id];
@@ -13346,6 +13356,7 @@ window.__G = G; window.__P = P;
       return;
     }
     const peer = NET.peers.get(from); if (!peer) return;
+    if (m.t === 'side') { const old = facOf(peer); peer.fac = FACS[m.f] ? m.f : null; if (NET.live && (!peer.pup || facOf(peer) !== old)) joinLive(peer); bcast({ t: 'lobby', names: lobbyList() }); refreshLobby(); return; }
     if (m.t === 'st') {
       const u = peer.pup; if (!u || !NET.live) return; const now = performance.now();
       const i = m.i; if (i) { u.k = i[0]; u.d = i[1]; if (i[2]) u.maxhp = i[2]; }
@@ -13354,8 +13365,8 @@ window.__G = G; window.__P = P;
     } else if (m.t === 'hit') hostHit(peer, m);
     else if (m.t === 'rev') { const v = findEnt(m.id); if (v && peer.pup) revive(v, peer.pup); }
     else if (m.t === 'die') {
-      const u = peer.pup; countDeath('us'); syncUse(peer, {}); if (u) { u.d = (u.d || 0) + 1; }
-      const kl = m.k && findEnt(m.k); if (kl && kl !== P) kl.k = (kl.k || 0) + 1;
+      const u = peer.pup; if (!u) return; countDeath(u.team); syncUse(peer, {}); if (u) { u.d = (u.d || 0) + 1; }
+      const kl = m.k && findEnt(m.k); if (kl && kl.team !== u.team && (kl !== P || u.team !== 'us')) { kl.k = (kl.k || 0) + 1; if (kl === P) { G.kills++; P.kills++; AU.kill(); hitMark(true, false); } killCredit(u, kl, false); tellKill(u, kl, false); }
       feed(`☠ <b>${peer.name}</b>${kl && kl.name ? ' <i>(' + kl.name + ')</i>' : ''}`);
     } else if (m.t === 'ord') { /* petición de un jugador: avisar al anfitrión */ toast(peer.name + ': ' + m.txt, 2200); }
     else hostExtra(peer, m);
@@ -13366,12 +13377,13 @@ window.__G = G; window.__P = P;
     const u = [...allies, ...foes, ...demons].find(q => q.nid === id); if (u) NET.byId.set(id, u); return u || null;
   }
   function hostHit(peer, m) {
-    const ent = findEnt(m.id), pup = peer.pup; if (!ent || !pup || ent === P || ent.team === 'us' || ent.pup) return;
+    const ent = findEnt(m.id), pup = peer.pup; if (!ent || !pup || (ent === P ? 'us' : ent.team || 'hell') === pup.team) return;
+    if (ent === P) { if (P.alive) { _hurtFriend(P, m.a, { x: m.x, z: m.z, expl: !!m.e, fire: !!m.f }, !!m.g, pup); if (P.lastAtk !== pup) { P.lastAtk = pup; P.lastAtkT = G.time; } } return; }
     if (!ent.alive) return; const up0 = !ent.down;
     NET.feedSkip = peer.id;
     try {
       if (ent.E) hurtDemon(ent, m.a, { byP: false, by: pup, src: peer.name, head: !!m.h, burn: !!m.b, melee: !!m.m, expl: !!m.e });
-      else { if (m.b) { ent.burnT = 4; ent.burnBy = pup; } ent._hd = !!m.h; hurtFriend(ent, m.a, { x: m.x, z: m.z, expl: !!m.e, fire: !!m.f, team: 'us' }, !!m.g, pup); ent._hd = false; }
+      else { if (m.b) { ent.burnT = 4; ent.burnBy = pup; } ent._hd = !!m.h; hurtFriend(ent, m.a, { x: m.x, z: m.z, expl: !!m.e, fire: !!m.f }, !!m.g, pup); ent._hd = false; }
     } finally { NET.feedSkip = -1; }
     if (ent.alive && up0 && ent.down) sendTo(peer.id, { t: 'kill', n: ent.name, dn: 1, h: m.h ? 1 : 0 });
   }
@@ -13388,29 +13400,29 @@ window.__G = G; window.__P = P;
     const u = peer.pup; if (!u) return;
     { const v = m.v, t = v ? VEH.list.find(q => q.nid === v[0] && q.alive) : null;
       if (u.veh && (u.veh !== t || u.seatI !== v[1])) { const s = u.veh.seats[u.seatI]; if (s && s.occ === u) s.occ = s.i === 0 ? 'ai' : null; if (u.seatI === 0) { u.veh.ctrl.thr = u.veh.ctrl.turn = 0; } u.veh = null; }
-      if (t && !u.veh) { const s = t.seats[v[1]], o = s && s.occ;
+      if (t && t.team === u.team && !u.veh) { const s = t.seats[v[1]], o = s && s.occ;
         if (!s || o === P || (o && o.net)) sendTo(peer.id, { t: 'no', w: 'v' });
         else { if (o && o !== 'ai') { const f = t.seats.find(q => !q.occ || q.occ === 'ai' && q.i !== s.i); if (f) { f.occ = o; o.seatI = f.i; } else { o.veh = null; if (o.rig) o.rig.root.visible = true; } } s.occ = u; s.tgt = null; u.veh = t; u.seatI = s.i; } }
       if (u.veh) { const s = u.veh.seats[u.seatI]; s.ay = v[4]; s.ap = v[5]; if (s.i === 0) { u.veh.ctrl.thr = clamp(v[2], -.55, 1); u.veh.ctrl.turn = clamp(v[3], -1, 1); } } }
     { const g = m.g, w = g ? (g[0] ? MGN.list : EMP.pads)[g[1]] : null;
       if (u.ng && (u.ng !== w || u.ng.broken)) { const p = u.ng; if (p.netU === u) { p.user = false; p.netU = null; if (p.mg) { p.crewReady = null; p.team = null; p.coolT = 4; } } u.ng = null; u.gun = { net: 1 }; if (u.mgH) mgShow(u); }
-      if (w && !u.ng && !w.broken) { if (w.user) sendTo(peer.id, { t: 'no', w: 'g' }); else { if (w.mg) mgFree(w, 0); else if (w.crew) { w.crew.gun = null; w.crew = w.crewReady = null; } w.user = 'net'; w.netU = u; u.ng = w; u.gun = w; if (w.mg) { w.crewReady = u; w.team = 'us'; mgHide(u); } } }
+      if (w && !u.ng && !w.broken) { if (w.user) sendTo(peer.id, { t: 'no', w: 'g' }); else { if (w.mg) mgFree(w, 0); else if (w.crew) { w.crew.gun = null; w.crew = w.crewReady = null; } w.user = 'net'; w.netU = u; u.ng = w; u.gun = w; if (w.mg) { w.crewReady = u; w.team = u.team; mgHide(u); } } }
       if (u.ng) { const p = u.ng; p.ay = g[2]; p.ap = g[3]; if (p.mg) p.idle = 0; else { p.aimY = p.ay; padPose(p); } } }
     { const k = m.k === undefined ? -1 : m.k, o = u.nk === undefined ? -1 : u.nk; if (k !== o) { const a = KIT.c[o], b = KIT.c[k]; if (a) { a.held = false; a.cd = KIT.CD; a.said = false; } if (b) b.held = true; u.nk = k; } }
   }
   function padPose(p) { const o = p.kind === 'cannon' ? p.can : p.dev; o.rotation.y = p.ay; o.userData.bar.rotation.x = -p.ap; }
   function hostExtra(peer, m) {
     const u = peer.pup; if (!u || !NET.live) return;
-    if (m.t === 'vh') { const t = VEH.list.find(q => q.nid === m.v); if (!t || !t.alive || t.team === 'us') return; t.pHitT = undefined; vehHurt(t, m.a, false); if (!t.alive) { award(u, SCP.tank, 'TANQUE DESTRUIDO'); } }
+    if (m.t === 'vh') { const t = VEH.list.find(q => q.nid === m.v); if (!t || !t.alive || t.team === u.team) return; t.pHitT = undefined; vehHurt(t, m.a, false); if (!t.alive) { award(u, SCP.tank, 'TANQUE DESTRUIDO'); } }
     else if (m.t === 'vr') { const t = VEH.list.find(q => q.nid === m.v); if (t) vehRepair(t, m.a, u); }
     else if (m.t === 'er') { const p = (m.k ? MGN.list : EMP.pads)[m.i]; if (p) { const b = p.broken; empRepair(p, m.a, u); if (b && !p.broken) award(u, SCP.rep, 'PIEZA REPARADA'); } }
     else if (m.t === 'mh') { const p = MGN.list[m.i]; if (p && !p.broken) { mgHurt(p, m.a, false); if (p.broken) award(u, SCP.emp, 'AMETRALLADORA DESTRUIDA'); } }
-    else if (m.t === 'ed') { const b0 = EMP.pads.concat(MGN.list).filter(p => p.broken).length; empDamage(m.x, m.z, m.r, m.d, { team: 'us', at: m.at || 1 }); const n = EMP.pads.concat(MGN.list).filter(p => p.broken).length - b0; if (n > 0) award(u, SCP.emp * n, 'PIEZA DESTRUIDA'); }
-    else if (m.t === 'req') { const cls = m.k === 'ammo' ? 'apoyo' : 'medico'; if (G.time < (u.reqT || 0)) return; let a = null, bd = 45; allies.forEach(q => { if (q.pup || !q.alive || q.down || q.elite || q.cls !== cls) return; const d = hyp(q.x, q.z, u.x, u.z); if (d < bd) { bd = d; a = q; } });
+    else if (m.t === 'ed') { const b0 = EMP.pads.concat(MGN.list).filter(p => p.broken).length; empDamage(m.x, m.z, m.r, m.d, { team: u.team, at: m.at || 1 }); const n = EMP.pads.concat(MGN.list).filter(p => p.broken).length - b0; if (n > 0) award(u, SCP.emp * n, 'PIEZA DESTRUIDA'); }
+    else if (m.t === 'req') { const cls = m.k === 'ammo' ? 'apoyo' : 'medico'; if (G.time < (u.reqT || 0)) return; let a = null, bd = 45; unitsOf(u.team).forEach(q => { if (q.pup || !q.alive || q.down || q.elite || q.cls !== cls) return; const d = hyp(q.x, q.z, u.x, u.z); if (d < bd) { bd = d; a = q; } });
       if (!a) { sendTo(peer.id, { t: 'toast', txt: cls === 'apoyo' ? 'No hay ningún apoyo cerca' : 'No hay ningún médico cerca', ms: 1400, c: 'bad' }); return; }
-      u.reqT = G.time + 14; if (u.down) { setTimeout(() => { if (NET.live && peer.pup === u && u.down && a.alive) revive(u, a); }, 1200 + bd * 180); } else setTimeout(() => { if (NET.live && peer.pup === u && u.alive && a.alive) addDeploy(cls === 'apoyo' ? 'municion_z' : 'vendaje_z', u.x + rnd(-.8, .8), u.z + rnd(-.8, .8), { team: 'us', owner: 'bot' }); }, 600 + bd * 160);
+      u.reqT = G.time + 14; if (u.down) { setTimeout(() => { if (NET.live && peer.pup === u && u.down && a.alive) revive(u, a); }, 1200 + bd * 180); } else setTimeout(() => { if (NET.live && peer.pup === u && u.alive && a.alive) addDeploy(cls === 'apoyo' ? 'municion_z' : 'vendaje_z', u.x + rnd(-.8, .8), u.z + rnd(-.8, .8), { team: u.team, owner: 'bot' }); }, 600 + bd * 160);
       sendTo(peer.id, { t: 'toast', txt: a.name + ': ' + (cls === 'apoyo' ? '¡Voy con munición!' : '¡Aguanta, voy!'), ms: 1800, c: 'good' }); }
-    else if (m.t === 'ordr') { const sq = SQUADS[0]; if (!sq) return; setOrder(sq, m.o, m.x !== undefined ? { id: m.f || undefined, x: m.x, z: m.z } : null, 'player'); _feed(`<b>${esc(peer.name)}</b> ▸ orden a la escuadra`); }
+    else if (m.t === 'ordr') { const sq = sqOf(u.team); if (!sq) return; setOrder(sq, m.o, m.x !== undefined ? { id: m.f || undefined, x: m.x, z: m.z } : null, 'player'); if (u.team === 'us') _feed(`<b>${esc(peer.name)}</b> ▸ orden a la escuadra`); }
   }
   /* ---- lo que solo cambia de vez en cuando (carros, puestos, kits, zonas) viaja aparte y solo si ha cambiado ---- */
   function occId(o) { return !o ? 0 : o === 'ai' ? -1 : nidOf(o); }
@@ -13421,10 +13433,11 @@ window.__G = G; window.__P = P;
     dl('mg', MGN.list.map(p => [Math.round(p.hp), p.broken ? 1 : 0, r2(p.ay), r2(p.ap), p.user === true ? HOST_PID : p.crewReady ? nidOf(p.crewReady) : 0]));
     dl('pd', EMP.pads.map(p => [Math.round(p.hp), p.broken ? 1 : 0, r2(p.kind === 'cannon' ? p.can.rotation.y : p.dev.rotation.y), r2(p.user ? p.ap : -(empObj(p).userData.bar.rotation.x || 0)), p.user === true ? HOST_PID : p.netU ? p.netU.nid : 0]));
     if (KIT.ready) { const k = KIT.c.map(c => [r2(c.x), r2(c.z), c.held ? 1 : 0, Math.ceil(c.cd)]), s = KIT.c.map(c => (c.held ? 1 : 0) + ':' + (c.cd > 0 ? 1 : 0)).join(); if (full || X.k !== s) { X.k = s; snap.k = k; } }
-    { const o = SQUADS[0] && SQUADS[0].order; if (o) { const a = [o.type, o.fid || 0, r2(o.x || 0), r2(o.z || 0)], s = a.join(); if (full || X.o !== s) { X.o = s; snap.so = a; } } }
+    { const one = q => { const o = q && q.order; return o ? [o.type, o.fid || 0, r2(o.x || 0), r2(o.z || 0)] : 0; }, a = [one(sqOf('us')), one(sqOf('hell'))], s = a.join('|'); if (full || X.o !== s) { X.o = s; snap.so = a; } }
     { const z = ZONES.map(q => { if (!q.nid) q.nid = ++NET.seq; return [q.nid, q.type, r2(q.x), r2(q.z), q.r, q.col, q.tall ? 1 : 0, r2(q.t), q.life, q.warn, q.team === 'us' ? 0 : 1]; }), s = z.map(q => q[0]).join(); if (full || X.z !== s) { X.z = s; snap.z = z; } }
   }
   function hostSnapshot() {
+    NET.seen = new Set(); foes.forEach(f => { if (f.tgt && f.alive) NET.seen.add(f.tgt); }); [P, ...allies].forEach(u => { if (G.time - (u.lastShot || -9) < 1.5) NET.seen.add(u); }); /* a quién ve el bando contrario: para el mapa del invitado que juega allí */
     scanFx();
     const e = [], info = [], add = (id, arr) => { if (!NET.infoSent.has(id)) { NET.infoSent.add(id); info.push(arr); } };
     NET.byId.clear();
@@ -13452,13 +13465,26 @@ window.__G = G; window.__P = P;
     NET.cfg = { mode: SEL.mode, size: SEL.size, fac: SEL.fac, diff: SEL.diff }; NET.live = false; NET.ext = {}; NET.extFull = true;
     applyFaction(SEL.fac); _resetGame(SEL.mode, SEL.size);
     NET.peers.forEach(p => hostPuppetFor(p)); NET.infoSent.clear(); NET.fx = []; NET.fo = {};
-    NET.live = true; bcast({ t: 'start', cfg: NET.cfg, host: NET.name });
+    NET.live = true; NET.peers.forEach(p => sendTo(p.id, { t: 'start', cfg: cfgFor(p), host: NET.name }));
     openMenu('start');
   }
 
   /* =========================== JUGADOR INVITADO (cliente) =========================== */
+  const sendSide = () => toHost({ t: 'side', f: NET.want || '' });
+  /* avisos de las intervenciones, contados desde el bando de cada jugador */
+  function evText(k, mine, n, pal) {
+    const T = (a, b) => toast(mine ? a : b, 2600, mine ? 'good' : 'bad'), B = _evBanner;
+    if (k === 'bendicion') T('Puesto de socorro en ' + n + ' · cura a los heridos', 'Puesto de socorro enemigo en ' + n);
+    else if (k === 'proteccion') T('Puesto fortificado en ' + n + ' · menos daño dentro', 'Puesto fortificado enemigo en ' + n);
+    else if (k === 'castigo') { AU.eerie(); if (!mine) B('BOMBAS INCENDIARIAS', 'Un avión enemigo marca vuestra posición', '#ffb070'); }
+    else if (k === 'artilleria') { AU.shellWhistle(3); if (!mine) B('FUEGO DE ARTILLERÍA', 'Impactos sobre vuestra posición · abandonad la zona', '#ffd070'); }
+    else if (k === 'elite') { B(pal ? 'PALADÍN' : 'BRUJA DE ARTILLERÍA', mine ? 'Élite · se une a vuestro frente' : 'Élite enemiga · avanza contra vosotros', pal ? '#ffe9a0' : '#ff6a4a'); pal ? AU.whistle() : AU.horn(); }
+    else if (k === 'especial') T(n + ' entra en combate', n + ' enemiga en combate');
+    else if (k === 'lobos') T('', 'Tropas de asalto enemigas avanzan'); else if (k === 'caballero') T('', 'Carga de caballería enemiga'); else if (k === 'goetico') T('', 'Contraataque desde ' + n);
+    else if (k === 'amenaza') { AU.horn(); B(tankName().toUpperCase(), 'Un tanque pesado avanza desde la retaguardia', '#ff3a2a'); }
+  }
   function clientMsg(m) {
-    if (m.t === 'joined') { NET.id = m.id; NET.code = m.code; NET.hostName = m.host; openLobby(); }
+    if (m.t === 'joined') { NET.id = m.id; NET.code = m.code; NET.hostName = m.host; sendSide(); openLobby(); }
     else if (m.t === 'error') { lobbyError(m.msg); netReset(); }
     else if (m.t === 'lobby') { NET.lobby = m.names; refreshLobby(); }
     else if (m.t === 'hostgone') { toast('El anfitrión ha cerrado la sala', 5000, 'bad'); netReset(); safeExitToMain(); }
@@ -13471,13 +13497,13 @@ window.__G = G; window.__P = P;
     else if (m.t === 'no') { if (m.w === 'v' && P.veh) { vehExit(true); toast('Ese puesto ya está ocupado', 1500, 'bad'); } else if (m.w === 'g' && P.gun) { gunDismount(); toast('Ese puesto ya está ocupado', 1500, 'bad'); } }
     else if (m.t === 'revived') { if (P.alive && P.down) _revive(P, { name: m.by }); }
     else if (m.t === 'fd') { if (m.o !== NET.id) _feed(m.h); }
-    else if (m.t === 'bn') { _evBanner(m.a[0], m.a[1], m.a[2]); }
+    else if (m.t === 'evt') evText(m.k, !!m.m, m.n || '', !!m.p);
     else if (m.t === 'toast') toast(m.txt, m.ms || 3000, m.c || '');
-    else if (m.t === 'end') { G.over = false; NET.live = false; endGame(!!m.w, m.y); }
+    else if (m.t === 'end') { G.over = false; NET.live = false; endGame(!!m.w !== !!NET.flip, m.y); }
     else if (m.t === 'tolobby') { if (G.state === 'end' || $('#menu').classList.contains('netlobby')) openLobby(); }
   }
   function clientStart(cfg, host) {
-    NET.live = false; NET.cfg = cfg; NET.hostName = host || NET.hostName; NET.info = new Map(); NETX.kits = null; NET.nz = [];
+    NET.live = false; NET.flip = !!cfg.flip; NET.cfg = cfg; NET.hostName = host || NET.hostName; NET.info = new Map(); NETX.kits = null; NET.nz = [];
     SEL.mode = cfg.mode; SEL.size = cfg.size; SEL.fac = cfg.fac; SEL.diff = cfg.diff; applyFaction(cfg.fac);
     NET.ents.forEach(u => removePuppet(u)); NET.ents.clear(); removePuppetHorses();
     _resetGame(cfg.mode, cfg.size);
@@ -13490,10 +13516,10 @@ window.__G = G; window.__P = P;
   }
   function clientSnap(m) {
     const now = performance.now();
-    G.time = m.tm; G.timeLeft = m.tl; G.scoreU = m.su; G.scoreH = m.sh; G.scoreLimit = m.sl; G.killLimit = m.kl; G.boss = !!m.bo; EV.m.us = m.eu; EV.m.hell = m.eh;
-    if (m.fl) m.fl.forEach((a, i) => { const f = FLAGS[i]; if (!f) return; const o = a[1];
+    G.time = m.tm; G.timeLeft = m.tl; const fl = NET.flip, sg = fl ? -1 : 1; G.scoreU = fl ? m.sh : m.su; G.scoreH = fl ? m.su : m.sh; G.scoreLimit = m.sl; G.killLimit = m.kl; G.boss = !!m.bo; EV.m.us = fl ? m.eh : m.eu; EV.m.hell = fl ? m.eu : m.eh;
+    if (m.fl) m.fl.forEach((a, i) => { const f = FLAGS[i]; if (!f) return; const o = a[1] * sg || 0;
       if (NET.flagsInit && f.owner !== o) { if (o === 1) { toast(`${f.n} capturado`, 3000, 'good'); AU.obj(true); } else if (o === -1) { toast(`${f.n} cae en manos de ${FN('hell').n}`, 3000, 'bad'); AU.obj(false); } }
-      f.prog = a[0]; f.owner = o; f.net = a[2]; f.contested = !!a[3]; });
+      f.prog = a[0] * sg || 0; f.owner = o; f.net = a[2] * sg || 0; f.contested = !!a[3]; });
     NET.flagsInit = true;
     if (m.i) m.i.forEach(inf => { NET.info = NET.info || new Map(); NET.info.set(inf[0], inf); const u = NET.ents.get(inf[0]); if (u) { u.k = inf[9]; u.d = inf[10]; u.sc = inf[13] || 0; if (u.E || u.elite) u.maxhp = inf[11] || u.maxhp; } });
     const seen = new Set(), me = pidOf(NET.id);
@@ -13514,7 +13540,7 @@ window.__G = G; window.__P = P;
     const now = performance.now();
     if (m.v) for (const a of m.v) {
       let t = VEH.list.find(q => q.nid === a[0]); const alive = a.length > 6;
-      if (!t) { t = spawnTank(a[1] ? 'hell' : 'us'); t.nid = a[0]; t.x = a[2]; t.z = a[3]; t.yaw = a[4]; vehPlace(t, 0); if (!alive) { t.alive = false; t.deadT = 99; const b = mat(0x1c1a18, { roughness: 1 }); t.root.traverse(o => { if (o.isMesh && !o.material.transparent) o.material = b; }); } }
+      if (!t) { t = spawnTank(teamAt(a[1])); t.nid = a[0]; t.x = a[2]; t.z = a[3]; t.yaw = a[4]; vehPlace(t, 0); if (!alive) { t.alive = false; t.deadT = 99; const b = mat(0x1c1a18, { roughness: 1 }); t.root.traverse(o => { if (o.isMesh && !o.material.transparent) o.material = b; }); } }
       if (t.alive && !alive) { quiet(() => _vehDestroy(t, false)); continue; } if (!alive) continue;
       t.ns = { x: a[2], z: a[3], yaw: a[4], v: a[6], t: now }; t.hp = a[5];
       a[7].forEach((q, i) => { const s = t.seats[i]; if (P.veh === t && P.seatI === i) { s.occ = P; return; } const u = q[0] > 0 ? byNid(q[0]) : null; s.occ = q[0] === -1 ? 'ai' : u && u !== P ? u : null; if (u && u !== P) u.veh = t; s.nay = q[1]; s.nap = q[2]; });
@@ -13524,10 +13550,10 @@ window.__G = G; window.__P = P;
       p.nay = ay; p.nap = ap; const u = who ? byNid(who) : null, o = p.crewReady; if (o && o !== u) { o.gun = { net: 1 }; if (o.mgH) mgShow(o); } p.crew = null; p.crewReady = u && u !== P ? u : null; p.team = p.crewReady ? u.team : null; p.user = p.crewReady && u.human ? 'net' : false; if (p.crewReady) { u.gun = p; if (!u.mgH) mgHide(u); } }
     if (m.pd) for (const [i, hp, br, ay, ap, who] of m.pd) { const p = EMP.pads[i]; if (!p || p.off) continue; p.hp = hp; if (br && !p.broken) { quiet(() => _empBreak(p, false)); continue; } if (!br && p.broken) empRestore(p); if (br || P.gun === p) continue; p.nay = ay; p.nap = ap; p.user = who && who !== pidOf(NET.id) ? 'net' : false; }
     if (m.k) { NETX.kits = m.k; if (KIT.ready) m.k.forEach((a, i) => { const c = KIT.c[i]; if (!c) return; if (P.kitC === c) { c.held = true; return; } if (c.cd > 0 && !a[3]) c.said = false; c.held = !!a[2]; c.cd = a[3]; }); }
-    if (m.so) { const sq = SQUADS[0]; if (sq) { const f = m.so[1] && flagById(m.so[1]); sq.order = { type: m.so[0], fid: m.so[1] || null, x: f ? f.x : m.so[2], z: f ? f.z : m.so[3], t0: G.time, by: 'net' }; } }
+    if (m.so) { const sq = SQUADS[0], o = m.so[NET.flip ? 1 : 0]; if (sq && o) { const f = o[1] && flagById(o[1]); sq.order = { type: o[0], fid: o[1] || null, x: f ? f.x : o[2], z: f ? f.z : o[3], t0: G.time, by: 'net' }; } }
     if (m.i && SQUADS[0]) SQUADS[0].members = allies.filter(u => u.sq === 0 && !u.elite);
     if (m.z) { const L = NET.nz = NET.nz || [], ids = new Set(m.z.map(q => q[0])); for (let i = L.length - 1; i >= 0; i--) if (!ids.has(L[i].nid)) { const z = L[i]; rmFx(z.m.g); L.splice(i, 1); const k = ZONES.indexOf(z); if (k >= 0) ZONES.splice(k, 1); }
-      m.z.forEach(q => { if (L.some(z => z.nid === q[0])) return; const z = { nid: q[0], type: q[1], x: q[2], z: q[3], r: q[4], col: q[5], tall: !!q[6], t: q[7], life: q[8], warn: q[9], team: q[10] ? 'hell' : 'us', m: zoneMeshes(q[2], q[3], q[4], q[5], !!q[6]) }; L.push(z); ZONES.push(z); }); }
+      m.z.forEach(q => { if (L.some(z => z.nid === q[0])) return; const z = { nid: q[0], type: q[1], x: q[2], z: q[3], r: q[4], col: q[5], tall: !!q[6], t: q[7], life: q[8], warn: q[9], team: teamAt(q[10]), m: zoneMeshes(q[2], q[3], q[4], q[5], !!q[6]) }; L.push(z); ZONES.push(z); }); }
   }
   /* carro visto desde un invitado: se mueve hacia donde dice el anfitrión */
   NETX.veh = function (t, dt) {
@@ -13601,13 +13627,12 @@ window.__G = G; window.__P = P;
   function scanFx() {
     if (!NET.live) return; const host = NET.role === 'host', mine = n => host || n.byP;
     nades.forEach(n => { if (n.sent || n.vis) return; n.sent = 1; if (mine(n)) NET.fx.push(['n', r2(n.x), r2(n.y), r2(n.z), r2(n.vx), r2(n.vy), r2(n.vz), r2(n.t), n.key, n.imp || 0, n.g || 17]); });
-    deploys.forEach(d => { if (d.sent || d.vis) return; d.sent = 1; if (d.type === 'azufre' && d.t > 1e6) return; NET.fx.push(['d', r2(d.x), 0, r2(d.z), d.type, r3(d.yaw), d.team === 'us' ? 0 : 1, r2(d.t), r2(d.r), d.g.userData.fl ? r2(d.g.userData.fl.position.y) : 0, d.len || 0]); });
-    EMP.balls.forEach(b => { if (b.sent || b.vis) return; b.sent = 1; if (mine(b)) NET.fx.push(['b', r2(b.x), r2(b.y), r2(b.z), r2(b.vx), r2(b.vy), r2(b.vz), b.kind || 'he', b.team === 'us' ? 0 : 1]); });
-    EMP.rains.forEach(q => { if (q.sent || q.vis) return; q.sent = 1; NET.fx.push(['r', r2(q.x), 0, r2(q.z), q.team === 'us' ? 0 : 1]); });
+    deploys.forEach(d => { if (d.sent || d.vis) return; d.sent = 1; if (d.type === 'azufre' && d.t > 1e6) return; NET.fx.push(['d', r2(d.x), 0, r2(d.z), d.type, r3(d.yaw), teamBit(d.team), r2(d.t), r2(d.r), d.g.userData.fl ? r2(d.g.userData.fl.position.y) : 0, d.len || 0]); });
+    EMP.balls.forEach(b => { if (b.sent || b.vis) return; b.sent = 1; if (mine(b)) NET.fx.push(['b', r2(b.x), r2(b.y), r2(b.z), r2(b.vx), r2(b.vy), r2(b.vz), b.kind || 'he', teamBit(b.team)]); });
+    EMP.rains.forEach(q => { if (q.sent || q.vis) return; q.sent = 1; NET.fx.push(['r', r2(q.x), 0, r2(q.z), teamBit(q.team)]); });
     if (host) ATM.clouds.forEach(c => { if (c.sent) return; c.sent = 1; NET.fx.push(['g', r2(c.x), 0, r2(c.z)]); });
   }
   const _nm = {}; function nadeVis(key) { const g = new THREE.Group(); g.add(mk(/dinamita|granada/.test(key) ? CYL(.05, .05, .3, 6) : SPH(.09, 6, 5), _nm[key] || (_nm[key] = mat(/bolsa|vend/.test(key) ? 0xd8d0b8 : /munic/.test(key) ? 0x5a4a2a : 0x2a2c26)), 0, 0, 0, false)); return g; }
-  const teamAt = v => v ? 'hell' : 'us';
   function replayObj(e) {
     const x = e[1], y = e[2], z = e[3];
     if (e[0] === 'n') { const m = nadeVis(e[8]); m.position.set(x, y, z); scene.add(m); nades.push({ m, x, y, z, vx: e[4], vy: e[5], vz: e[6], t: Math.min(e[7], 6), key: e[8], imp: e[9] || null, g: e[10], spin: 6, vis: true, byP: false }); }
@@ -13625,7 +13650,7 @@ window.__G = G; window.__P = P;
         if ('ndbrg'.includes(e[0])) { replayObj(e); continue; }
         const d = Math.hypot(e[1] - cx, e[3] - cz); if (d > 170) continue;
         if (e[0] === 't') { _va.set(e[1], e[2], e[3]); _vb.set(e[4], e[5], e[6]); _tracer(_va, _vb, e[7]); }
-        else if (e[0] === 'm') { _va.set(e[1], e[2], e[3]); if (e[6]) _vd.set(e[6][0], e[6][1], e[6][2]); _muzzle(_va, e[4], e[5], e[6] ? _vd : null, false); if (e[7]) _shot(e[7], hyp(e[1], e[3], P.x, P.z)); if (src) { src.lastShot = G.time; noiseAt(src.x, src.z, e[7] === 'sniper' ? 170 : 115, 'us'); } }
+        else if (e[0] === 'm') { _va.set(e[1], e[2], e[3]); if (e[6]) _vd.set(e[6][0], e[6][1], e[6][2]); _muzzle(_va, e[4], e[5], e[6] ? _vd : null, false); if (e[7]) _shot(e[7], hyp(e[1], e[3], P.x, P.z)); if (src) { src.lastShot = G.time; if (src.team === 'hell') src.spot = Math.max(src.spot || 0, 2); noiseAt(src.x, src.z, e[7] === 'sniper' ? 170 : 115, src.team); } }
         else if (e[0] === 'x') { _expl(e[1], e[2], e[3], e[4]); AU.boom(hyp(e[1], e[3], P.x, P.z), e[4] > 8 ? 1.3 : 1); const d0 = hyp(e[1], e[3], P.x, P.z); G.shake = Math.min(1.2, G.shake + Math.max(0, 1 - d0 / (e[4] * 4)) * 0.9); }
         else if (e[0] === 'o') orbVisual(e);
         else if (e[0] === 'w') _impW(e[1], e[2], e[3], e[4]);
@@ -13663,15 +13688,24 @@ window.__G = G; window.__P = P;
   };
   revive = function (u, by) {
     if (NET.live && u && u !== P && u.pup) {
-      if (NET.role === 'host') { if (u.net && u.down) { sendTo(u.net, { t: 'revived', by: by ? (by === P ? NET.name : by.name) : '' }); u.down = false; if (by && by !== P && by.team === 'us') _feed(`✚ <b>${by.name}</b> reanima a ${u.name}`); if (by === P) { G.revives = (G.revives || 0) + 1; award(P, SCP.revive, 'REANIMACIÓN · ' + u.name); AU.heal(); } } return; }
+      if (NET.role === 'host') { if (u.net && u.down) { sendTo(u.net, { t: 'revived', by: by ? (by === P ? NET.name : by.name) : '' }); u.down = false; if (by && by !== P && by.team) _feed(`✚ <b>${by.name}</b> reanima a ${u.name}`); if (by === P) { G.revives = (G.revives || 0) + 1; award(P, SCP.revive, 'REANIMACIÓN · ' + u.name); AU.heal(); } } return; }
       if (by === P && u.down) { toHost({ t: 'rev', id: u.nid }); award(P, SCP.revive, 'REANIMACIÓN · ' + u.name); AU.heal(); G.revives = (G.revives || 0) + 1; }
       return;
     }
     return _revive(u, by);
   };
-  playerDie = function () { _playerDie(); if (NET.live && NET.role === 'client') toHost({ t: 'die', k: P.lastAtkNid || 0 }); P.lastAtkNid = 0; };
+  playerDie = function () { const kl = P.lastAtk; _playerDie(); if (NET.live && NET.role === 'host' && kl && kl.net && kl.team !== 'us') { award(kl, SCP.kill, 'BAJA'); tellKill({ name: NET.name, x: P.x, z: P.z }, kl, false); } if (NET.live && NET.role === 'client') toHost({ t: 'die', k: P.lastAtkNid || 0 }); P.lastAtkNid = 0; };
   feed = function (html) { if (NET.live && NET.role === 'client' && NET.replay) return; _feed(html); if (NET.live && NET.role === 'host') bcast({ t: 'fd', h: String(html).replace(/<b>Tú<\/b>/g, '<b>' + NET.name + '</b>'), o: NET.feedSkip }); };
-  evBanner = function (a, b, c) { _evBanner(a, b, c); if (NET.live && NET.role === 'host') bcast({ t: 'bn', a: [a, b, c] }); };
+  /* intervenciones: cada invitado recibe el aviso visto desde su bando. Las unidades de monstruos y jefes solo existen contra el bando
+     del anfitrión, así que con un jugador en el bando contrario se cambian por infantería pesada, que sí es de su equipo */
+  const _fire = fire, _spawnSpecial = spawnSpecial;
+  fire = function (team, kind) {
+    if (!(NET.live && NET.role === 'host')) return _fire(team, kind);
+    if ([...NET.peers.values()].some(p => p.flip) && ['lobos', 'caballero', 'goetico', 'amenaza'].includes(kind)) { EV.cd[team] = G.time + EVCFG().cd; EV.n[team]++; EV.m[team] = 8; kind = 'especial'; }
+    _fire(team, kind); const n = kind === 'especial' ? heavyName(team) : EV.arg && EV.arg.n && typeof EV.arg.n === 'string' ? EV.arg.n : '';
+    NET.peers.forEach(p => sendTo(p.id, { t: 'evt', k: kind, m: (team === 'us') !== !!p.flip ? 1 : 0, n, p: kind === 'elite' && eliteOf(team) === 'paladin' ? 1 : 0 }));
+  };
+  spawnSpecial = function (team, nm) { if (NET.live && NET.role === 'host' && team === 'hell') NET.peers.forEach(p => { if (p.flip) sendTo(p.id, { t: 'offer', n: nm }); }); return _spawnSpecial(team, nm); };
   const cli = () => NET.live && NET.role === 'client', _vehDestroy = vehDestroy, _vehHurt = vehHurt, _vehRepair = vehRepair, _mgBreak = mgBreak, _mgHurt = mgHurt, _empBreak = empBreak, _empDamage = empDamage, _empRepair = empRepair, _offerSpecial = offerSpecial, _playerOrder = playerOrder, _playerRequest = playerRequest;
   const acc = {}; setInterval(() => { for (const k in acc) { const o = acc[k]; delete acc[k]; if (cli()) { o.a = r2(o.a); toHost(o); } } }, 120); /* el daño continuo (fuego, ametralladora, reparar) se junta y se manda 8 veces por segundo */
   const add = (key, o) => { if (acc[key]) acc[key].a += o.a; else acc[key] = o; };
@@ -13681,7 +13715,7 @@ window.__G = G; window.__P = P;
   mgHurt = function (p, v, byP) { if (!cli()) return _mgHurt(p, v, byP); if (byP && !p.broken) { add('mh' + MGN.list.indexOf(p), { t: 'mh', i: MGN.list.indexOf(p), a: v }); hitMark(false); } };
   empDamage = function (x, z, r, d, o) { if (!cli()) return _empDamage(x, z, r, d, o); if (o.byP && (EMP.pads.some(p => !p.off && !p.broken && p.team !== 'us' && hyp(x, z, p.x, p.z) < r + 3) || MGN.list.some(p => !p.broken && hyp(x, z, p.x, p.z) < r + 1))) { toHost({ t: 'ed', x: r2(x), z: r2(z), r, d, at: o.at }); hitMark(false); } };
   empRepair = function (p, a, by) { if (!cli() || p.T) return _empRepair(p, a, by); if (by !== P || p.off || p.hp >= p.maxhp) return false; const i = (p.mg ? MGN.list : EMP.pads).indexOf(p); add('er' + (p.mg ? 1 : 0) + i, { t: 'er', k: p.mg ? 1 : 0, i, a }); return true; };
-  offerSpecial = function (n, k) { _offerSpecial(n, k); if (NET.live && NET.role === 'host' && k !== 'elite') bcast({ t: 'offer', n }); };
+  offerSpecial = function (n, k) { _offerSpecial(n, k); if (NET.live && NET.role === 'host' && k !== 'elite') NET.peers.forEach(p => { if (!p.flip) sendTo(p.id, { t: 'offer', n }); }); };
   /* órdenes y peticiones de un invitado: las cumple la escuadra del anfitrión */
   playerOrder = function (type) { if (!cli()) return _playerOrder(type); if (!P.alive || P.down) return; let t = null; if (type === 'attack' || type === 'defend') t = lookFlag() || nearestFlag(P.x, P.z); else { const d = aimRay(), c = camera.position, k = type === 'hold' ? rayWorld(c.x, c.y, c.z, d.x, d.y, d.z, 130) : 0; t = type === 'hold' ? { x: c.x + d.x * k, z: c.z + d.z * k } : { x: P.x, z: P.z }; } if (!t) return; toHost({ t: 'ordr', o: type === 'follow' ? 'hold' : type, f: t.id, x: r2(t.x), z: r2(t.z) }); orderFx(t.x, t.z, ORD[type].col); AU.click(); toast('Orden enviada a la escuadra', 1200); };
   playerRequest = function (type) { if (!cli() || (type !== 'ammo' && type !== 'medic')) return _playerRequest(type); if (P.alive) { toHost({ t: 'req', k: type }); AU.click(); } };
@@ -13723,6 +13757,7 @@ window.__G = G; window.__P = P;
   #menu.netlobby .bfbody{max-height:calc(100vh - 140px);overflow-y:auto}
   @media (max-height:560px){.netbox{gap:8px;font-size:15px}.netbox label{font-size:12px;gap:3px}.netbox input{padding:6px 10px;font-size:18px}.netbtn{padding:8px 16px;font-size:18px}.netcode{font-size:46px}#menu.netlobby .bfbody{padding-top:1.5vh;max-height:calc(100vh - 110px)}#menu.netlobby .greet{font-size:19px;margin-bottom:1vh}.nethint{font-size:13px}.netplayers{font-size:18px}#menu.netlobby .setrow .seg{font-size:15px;padding:4px 9px}}
   .nettag{position:fixed;left:0;top:0;z-index:28;pointer-events:none;font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:.05em;color:#bfe6ff;text-shadow:0 1px 3px #000,0 0 5px #000;white-space:nowrap;display:none}.nettag.dn{color:#ff9a7a}
+  @media (max-height:480px){#pause .pbox button{padding-top:5px!important;padding-bottom:5px!important;margin-top:3px!important;margin-bottom:3px!important;font-size:17px!important;min-height:0!important}#pause .pbox h2{font-size:30px!important;margin:0!important}#pause .pbox{padding-top:4px!important;padding-bottom:4px!important}}
   .tiles.five .tl .tx b{font-size:clamp(17px,1.7vw,24px)}
   #netbadge{position:fixed;bottom:4px;left:50%;transform:translateX(-50%);z-index:60;font:600 13px 'Barlow Condensed',sans-serif;color:#e8e0cc;background:rgba(8,10,14,.6);padding:3px 8px;border-radius:3px;pointer-events:none;letter-spacing:.06em;display:none}`;
   document.head.appendChild(css);
@@ -13730,17 +13765,22 @@ window.__G = G; window.__P = P;
   setInterval(() => { badge.style.display = NET.role ? 'block' : 'none'; if (NET.role) badge.textContent = `EN LÍNEA · SALA ${NET.code} · ${NET.role === 'host' ? 1 + NET.peers.size : NET.ents.size ? [...NET.ents.values()].filter(u => u.human).length + 1 : '?'} jugadores`; }, 1000);
   const esc = s => String(s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 
+  /* bando del invitado: el del anfitrión o uno fijo */
+  NET.want = LS('hf_side') || '';
+  const sideRow = t => `<div class="setrow" style="margin-top:4px"><span>${t.toUpperCase()}</span>${[['', 'El del anfitrión'], ['fieles', FACS.fieles.n], ['condenados', FACS.condenados.n]].map(([k, n]) => `<button class="seg ${NET.want === k ? 'on' : ''}" data-side="${k}">${n}</button>`).join('')}</div>`;
+  const bindSide = (el, cb) => el.querySelectorAll('[data-side]').forEach(b => b.onclick = () => { NET.want = b.dataset.side; LS('hf_side', NET.want); el.querySelectorAll('[data-side]').forEach(x => x.classList.toggle('on', x === b)); if (cb) cb(); });
   function openNet(errMsg) {
-    const el = bfShell('home', `<h2 class="greet">Jugar en línea · hasta 3 jugadores en el mismo bando</h2>
+    const el = bfShell('home', `<h2 class="greet">Jugar en línea · hasta 3 jugadores, cada uno elige su bando</h2>
     <div class="netbox">
       <label>TU NOMBRE<input id="n-name" maxlength="16" value="${esc(NET.name)}"></label>
       <div class="netrow"><button class="netbtn main" id="n-create">Crear sala</button><span style="opacity:.6;padding:0 6px 12px">o</span>
         <label>CÓDIGO DE SALA<input id="n-code" maxlength="4" placeholder="ABCD" autocapitalize="characters" autocomplete="off" value="${esc(NET.pre || '')}"></label><button class="netbtn" id="n-join">Unirse</button></div>
+      ${sideRow('Tu bando al unirte')}
       <div class="neterr" id="n-err">${esc(errMsg || '')}</div>
       <div class="nethint">Quien crea la sala es el anfitrión: su equipo simula la batalla, así que conviene que sea el PC. Pasa el código de 4 letras a los demás para que se unan. La primera vez, el servidor puede tardar cerca de un minuto en despertar.<details style="margin-top:8px"><summary style="cursor:pointer">Servidor (avanzado)</summary><input id="n-srv" value="${esc(NET.server)}" style="margin-top:6px;font-size:16px;width:min(420px,100%)"></details></div>
     </div>`, `<div class="bfbot"><button class="tb2" id="n-back">‹ Atrás</button></div>`);
     el.classList.add('netlobby');
-    const save = () => { NET.name = ($('#n-name').value || 'Soldado').trim().slice(0, 16) || 'Soldado'; LS('hf_name', NET.name); const s = $('#n-srv').value.trim(); if (s !== NET.server) { NET.server = s; LS('hf_srv', s); } P.name = NET.name; };
+    bindSide(el); const save = () => { NET.name = ($('#n-name').value || 'Soldado').trim().slice(0, 16) || 'Soldado'; LS('hf_name', NET.name); const s = $('#n-srv').value.trim(); if (s !== NET.server) { NET.server = s; LS('hf_srv', s); } P.name = NET.name; };
     const busy = (t) => { $('#n-err').style.color = '#e8e0cc'; $('#n-err').textContent = t; };
     $('#n-create').onclick = () => { save(); if (!NET.server) return lobbyError('Escribe la dirección del servidor'); AU.init(); busy('Conectando… (si el servidor estaba dormido tarda hasta un minuto)'); NET.role = 'host'; connect(() => wsSend(JSON.stringify({ t: 'create', name: NET.name, g: '1918' })), msg => { netReset(); lobbyError(msg); }); };
     $('#n-join').onclick = () => { save(); const code = $('#n-code').value.trim().toUpperCase(); if (!NET.server) return lobbyError('Escribe la dirección del servidor'); if (code.length !== 4) return lobbyError('El código tiene 4 letras'); AU.init(); busy('Conectando… (si el servidor estaba dormido tarda hasta un minuto)'); NET.role = 'client'; connect(() => wsSend(JSON.stringify({ t: 'join', code, name: NET.name, g: '1918' })), msg => { netReset(); lobbyError(msg); }); };
@@ -13755,23 +13795,24 @@ window.__G = G; window.__P = P;
     const opts = host ? `<div class="setrow" style="margin-top:6px"><span>MODO</span>${['conquest', 'tdm'].map(k => `<button class="seg ${SEL.mode === k ? 'on' : ''}" data-m="${k}">${k === 'conquest' ? 'Conquista' : 'Combate por equipos'}</button>`).join('')}
       <span style="margin-left:14px">TAMAÑO</span>${[8, 16].map(z => `<button class="seg ${SEL.size === z ? 'on' : ''}" data-z="${z}">${z} vs ${z}</button>`).join('')}</div>
       <div class="setrow" style="margin-top:6px"><span>DIFICULTAD</span>${Object.entries(DIFFS).map(([k, v]) => `<button class="seg ${SEL.diff === k ? 'on' : ''}" data-d="${k}">${v.n}</button>`).join('')}
-      <span style="margin-left:14px">BANDO</span>${['fieles', 'condenados'].map(k => `<button class="seg ${SEL.fac === k ? 'on' : ''}" data-f="${k}">${fn(k)}</button>`).join('')}</div>` : '';
+      <span style="margin-left:14px">TU BANDO</span>${['fieles', 'condenados'].map(k => `<button class="seg ${SEL.fac === k ? 'on' : ''}" data-f="${k}">${fn(k)}</button>`).join('')}</div>` : sideRow('Tu bando');
     const el = bfShell('home', `<h2 class="greet">${host ? 'Sala creada · pasa este código a tus amigos' : 'Dentro de la sala · esperando al anfitrión'}</h2>
       <div class="netbox"><div class="netcode">${esc(NET.code)}</div>
       <div class="netplayers" id="n-pl">${names.map(n => `<span>${esc(n)}</span>`).join('')}</div>${opts}
       ${host ? '<div class="netrow"><button class="netbtn" id="n-share">Compartir enlace</button></div>' : ''}
-      <div class="nethint">${host ? 'Cuando estéis todos, pulsa Iniciar. Quien entre después se incorpora a la batalla en curso.' : 'La partida empezará cuando el anfitrión pulse Iniciar.'}</div><div class="neterr" id="n-err"></div></div>`,
+      <div class="nethint">${host ? 'Cada amigo elige su bando: juntos o enfrentados. Cuando estéis todos, pulsa Iniciar. Quien entre después se incorpora a la batalla en curso.' : 'La partida empezará cuando el anfitrión pulse Iniciar.'}</div><div class="neterr" id="n-err"></div></div>`,
       `<div class="bfbot"><button class="tb2" id="n-leave">‹ Salir de la sala</button>${host ? '<button class="go3" id="n-start">Iniciar partida</button>' : ''}</div>`);
     el.classList.add('netlobby');
     el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { SEL.mode = b.dataset.m; openLobby(); });
     el.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { SEL.size = +b.dataset.z; openLobby(); });
     el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { SEL.diff = b.dataset.d; openLobby(); });
-    el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { SEL.fac = b.dataset.f; applyFaction(SEL.fac); openLobby(); });
+    el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { SEL.fac = b.dataset.f; applyFaction(SEL.fac); bcast({ t: 'lobby', names: lobbyList() }); openLobby(); });
+    bindSide(el, sendSide);
     $('#n-leave').onclick = () => { netReset(); openMain(); };
     if (host) $('#n-start').onclick = () => { AU.init(); hostStart(); };
     if (host) $('#n-share').onclick = async () => {
-      const link = PUB + '?sala=' + NET.code, txt = `¡Vamos a jugar HELLFRONT 1918! Entra aquí: ${link}  (o abre el juego → En línea → código ${NET.code})`;
-      try { if (navigator.share) { await navigator.share({ title: 'HELLFRONT 1918', text: txt }); return; } } catch (e) {}
+      const link = PUB + '?sala=' + NET.code, txt = `¡Vamos a jugar HELLFRONT 1918 Online! Entra aquí: ${link}  (o abre el juego → En línea → código ${NET.code})`;
+      try { if (navigator.share) { await navigator.share({ title: 'HELLFRONT 1918 Online', text: txt }); return; } } catch (e) {}
       try { await navigator.clipboard.writeText(txt); toast('Mensaje copiado: pégalo en WhatsApp', 2500, 'good'); } catch (e) { toast('Código: ' + NET.code, 4000); }
     };
   }
@@ -13784,7 +13825,7 @@ window.__G = G; window.__P = P;
     if (NET.role && !NET.live) { /* volvió al menú desde una sala */ }
     _openMain();
     const tiles = document.querySelector('#menu .tiles'); if (!tiles) return;
-    const b = document.createElement('div'); b.innerHTML = tile('fac', 'En línea', 'Crea una sala o únete con un código. Hasta 3 jugadores contra la IA.', false, 'id="h-net"');
+    const b = document.createElement('div'); b.innerHTML = tile('fac', 'En línea', 'Crea una sala o únete con un código. Hasta 3 jugadores, juntos o en bandos enfrentados.', false, 'id="h-net"');
     const t = b.firstChild; tiles.insertBefore(t, tiles.children[1]); tiles.classList.add('five'); t.onclick = () => openNet();
   };
   /* reabrir el menú principal ya mostrado para que aparezca el botón */
@@ -13794,7 +13835,7 @@ window.__G = G; window.__P = P;
   { const q = /[?&]sala=([A-Za-z0-9]{4})/.exec(location.search); if (q) { NET.pre = q[1].toUpperCase(); openNet(''); } }
   /* en partida en línea la pausa no detiene la batalla: se avisa */
   const _setPaused = setPaused;
-  setPaused = function (on) { _setPaused(on); if (on && NET.live) { const h = document.querySelector('#pause .pbox h2'); if (h) h.insertAdjacentHTML('afterend', '<p class="sub" style="font-size:13px;margin:4px 0 0;color:#ffb347">Partida en línea: la batalla sigue mientras estás en pausa</p>'); } };
+  setPaused = function (on) { _setPaused(on); if (on && NET.live) { const h = document.querySelector('#pause .pbox h2'); if (h) h.insertAdjacentHTML('afterend', '<p class="sub" style="font-size:13px;margin:4px 0 0;color:#ffb347">Partida en línea: la batalla sigue mientras estás en pausa</p>'); if (NET.role === 'client') { const b = document.createElement('button'); const bs = document.querySelectorAll('#pause .pbox button'); b.className = bs[0] ? bs[0].className : 'netbtn'; b.id = 'n-swap'; b.textContent = 'Cambiar de bando: ' + FACS[oppFac(SEL.fac)].n; b.onclick = () => { NET.want = oppFac(SEL.fac); _setPaused(false); sendSide(); }; const old = $('#n-swap'); if (old) old.remove(); if (bs[0]) bs[0].insertAdjacentElement('afterend', b); } } };
   window.addEventListener('beforeunload', () => { if (NET.ws) try { NET.ws.close(); } catch (e) {} });
 })();
 

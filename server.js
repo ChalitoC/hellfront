@@ -80,7 +80,7 @@ wss.on('connection', ws => {
     } else if (m.t === 'join') {
       const code = String(m.code || '').toUpperCase().trim(), room = rooms.get(code);
       if (!room) { send(ws, { t: 'error', msg: 'No existe una sala con el código ' + code }); return; }
-      if (room.game !== String(m.g || '').slice(0, 12)) { send(ws, { t: 'error', msg: 'Esa sala es de ' + (room.game === '1918' ? 'HELLFRONT 1918' : 'el otro HELLFRONT') + ': abre ese juego para entrar' }); return; }
+      if (room.game !== String(m.g || '').slice(0, 12)) { send(ws, { t: 'error', msg: 'Esa sala es de ' + (room.game === '1918' ? 'HELLFRONT 1918 Online' : 'el otro HELLFRONT') + ': abre ese juego para entrar' }); return; }
       if (room.peers.size + 1 >= MAX_PLAYERS) { send(ws, { t: 'error', msg: 'La sala está llena (máximo ' + MAX_PLAYERS + ' jugadores)' }); return; }
       const id = room.next++; ws.room = code; ws.isHost = false; ws.pid = id; ws.name = cleanName(m.name);
       room.peers.set(id, ws);

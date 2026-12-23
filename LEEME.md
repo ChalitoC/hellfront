@@ -1,9 +1,10 @@
-# HELLFRONT 1918 (nuevo) — enlaces
+# HELLFRONT 1918 Online — enlaces
 
 - **Jugar en el navegador** (PC, Android, iPhone): `https://hellfront.onrender.com/1918/`
 - **App de Android**: `https://github.com/ChalitoC/hellfront/releases/latest/download/HELLFRONT1918.apk`
 - **iPhone**: abre el enlace en Safari → Compartir → **Agregar a pantalla de inicio**.
 - **Jugar juntos**: menú → **En línea** → **Crear sala** → **Compartir enlace**. Quien abre el enlace ya tiene el código puesto. Conviene que cree la sala el PC más potente.
+- **Bandos**: cada jugador elige el suyo al unirse o en la sala (juntos o enfrentados). Los invitados también pueden cambiar en la pausa.
 - **Gráficos en el celular**: Opciones → *Calidad gráfica* → «Muy baja · celular», o ajusta cada cosa en «Ajustar gráficos por partes».
 - Usa el mismo servidor de Render que el HELLFRONT de demonios, que sigue en `https://hellfront.onrender.com/`. Las salas de un juego y del otro no se mezclan.
 
