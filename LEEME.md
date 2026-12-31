@@ -1,12 +1,14 @@
 # HELLFRONT 1918 Online — enlaces
 
-- **Jugar en el navegador** (PC, Android, iPhone): `https://hellfront.onrender.com/1918/`
-- **App de Android**: `https://github.com/ChalitoC/hellfront/releases/latest/download/HELLFRONT1918.apk`
-- **iPhone**: abre el enlace en Safari → Compartir → **Agregar a pantalla de inicio**.
-- **Jugar juntos**: menú → **En línea** → **Crear sala** → **Compartir enlace**. Quien abre el enlace ya tiene el código puesto. Conviene que cree la sala el PC más potente.
-- **Bandos**: cada jugador elige el suyo al unirse o en la sala (juntos o enfrentados). Los invitados también pueden cambiar en la pausa.
-- **Gráficos en el celular**: Opciones → *Calidad gráfica* → «Muy baja · celular», o ajusta cada cosa en «Ajustar gráficos por partes».
-- Usa el mismo servidor de Render que el HELLFRONT de demonios, que sigue en `https://hellfront.onrender.com/`. Las salas de un juego y del otro no se mezclan.
+- **Es un juego privado**: para abrirlo y para entrar en salas hace falta la clave. La clave no está en este repositorio (es público); aquí solo hay una huella que no permite recuperarla. Para cambiarla: Render → el servicio → *Environment* → variable `HF_CLAVE`.
+- **Jugar en el navegador** (PC, Android, iPhone): `https://hellfront.onrender.com/1918/` y escribe la clave una vez.
+- **iPhone**: abre el enlace con la clave en Safari → Compartir → **Agregar a pantalla de inicio**. Desde ese icono abre a pantalla completa y el juego queda guardado en el teléfono.
+- **App de Android**: `https://github.com/ChalitoC/hellfront/releases/latest/download/HELLFRONT1918.apk`. Pide la clave la primera vez que entras en línea.
+- **Jugar juntos**: menú → **En línea** → **Crear sala** → **Compartir enlace**. Conviene que cree la sala el PC más potente. El enlace que se comparte ya lleva la clave: mándalo solo a quien quieras que juegue.
+- **Si se corta la conexión**, el invitado vuelve solo a la partida y conserva sus bajas y puntos. Si se va el anfitrión, la partida termina.
+- **Celular**: Opciones o Pausa → **Personalizar botones** (mover, tamaño, opacidad, ocultar). También hay segundo botón de disparo y autoapuntado (Apagado, Suave, Normal, Fuerte).
+- El modo Operaciones es solo contra bots.
+- Usa el mismo servidor que el HELLFRONT de demonios, que sigue en `https://hellfront.onrender.com/` sin clave.
 
 ---
 
