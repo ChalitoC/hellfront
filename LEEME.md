@@ -106,3 +106,9 @@ Si tienes Node.js instalado, ejecuta en esta carpeta `npm install --omit=dev` y 
 - Solo el anfitrión recibe las ofertas de unidad especial y élite.
 - De los demás se ven los disparos, las explosiones y las bolas de fuego; las granadas, solo al explotar.
 - Uso de datos: unos 40–60 KB/s por móvil. Va bien con WiFi o 4G.
+
+## Sonidos (HELLFRONT 1918 Online)
+Todos son de uso libre (CC0):
+- Disparos y recargas: *The Free Firearm Sound Library*, de Ben Jaszczak, Brian Nelson, Kevin Heras y Matthew Nanney.
+- Pasos, golpes y tierra: Kenney (kenney.nl) y la colección CC0-Public-Domain-Sounds.
+- Guerra a lo lejos: garsipal (Red Eclipse).
